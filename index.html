@@ -1,226 +1,1289 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>วัดป่าอนาลโย - Buddhistischer Verein NRW e.V.</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Lucide Icons for clean, modern icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>วัดป่าอนาลโย | Wat Pah Analayo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
-        /* Custom styles for the font and general appearance */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Thai:wght@100..900&display=swap');
-        
+        :root {
+            --gold: #B8860B;
+            --gold-light: #DAA520;
+            --gold-dark: #8B6914;
+            --gold-pale: #F5E6C8;
+            --brown: #5C4033;
+            --brown-dark: #3E2723;
+            --brown-light: #6D4C41;
+            --cream: #FFF8E7;
+            --cream-warm: #F5ECD7;
+            --white: #FFFFFF;
+            --text: #3E2723;
+            --text-light: #5D4037;
+            --shadow: 0 4px 20px rgba(62, 39, 35, 0.12);
+            --shadow-hover: 0 8px 30px rgba(62, 39, 35, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
-            background-color: #f7f7f7; /* Slightly off-white background */
+            font-family: 'Noto Sans Thai', 'Noto Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
         }
-        
-        /* Customizing the amber color to match the reference image's warm orange tone */
-        .header-bg {
-            background-color: #f9a825; /* Custom warm amber/orange */
+
+        /* Language transition */
+        [data-i18n] {
+            transition: opacity 0.3s ease;
         }
-        .text-accent {
-            color: #d97706; /* Deeper amber for icons and accents */
+
+        .lang-fading {
+            opacity: 0;
         }
-        
-        /* Ensure all icons are rendered */
-        [data-lucide] {
-            stroke-width: 1.5;
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown) 100%);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+            opacity: 0.9;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+            opacity: 1;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .lang-btn {
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            color: var(--cream);
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--brown-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gold-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 68px;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(160deg, var(--brown-dark) 0%, var(--brown) 40%, var(--brown-light) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border: 3px solid rgba(218, 165, 32, 0.15);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            border: 3px solid rgba(218, 165, 32, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-ornament {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(218, 165, 32, 0.2);
+            top: 15%;
+            left: 10%;
+            transform: rotate(45deg);
+        }
+
+        .hero-ornament-2 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(218, 165, 32, 0.08);
+            bottom: 20%;
+            right: 15%;
+            transform: rotate(15deg);
+            border-radius: 12px;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(218, 165, 32, 0.15);
+            color: var(--gold-light);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--gold-pale);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .hero .desc {
+            font-size: 1.05rem;
+            color: var(--cream);
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero .desc-de {
+            font-size: 0.95rem;
+            color: var(--gold-pale);
+            opacity: 0.7;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--brown-dark);
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-pale);
+            border: 2px solid rgba(218, 165, 32, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(218, 165, 32, 0.1);
+            border-color: var(--gold-light);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            color: var(--brown-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Activities Section */
+        .activities {
+            background: var(--white);
+        }
+
+        .activities-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid var(--cream-warm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-pale);
+        }
+
+        .activity-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .activity-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .activity-card h3 {
+            font-size: 1.3rem;
+            color: var(--brown-dark);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .activity-card .de-title {
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .activity-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .activity-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-pale), var(--cream-warm));
+            color: var(--brown-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid var(--gold-pale);
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-warm) 100%);
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            color: var(--brown-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gold-pale);
+            text-align: left;
+            position: relative;
+        }
+
+        .about-text::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2rem;
+            bottom: 2rem;
+            width: 4px;
+            background: linear-gradient(180deg, var(--gold), var(--gold-light));
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            text-align: justify;
+        }
+
+        /* German text paragraph - shown only in DE */
+        .about-text .de-text {
+            color: var(--brown-light);
+            font-style: italic;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--gold-pale);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.8rem 1rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gold-pale);
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--gold-light);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: var(--white);
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold), var(--gold-light), var(--gold));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 2rem);
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 2rem);
+        }
+
+        .timeline-content {
+            background: var(--cream);
+            padding: 1.8rem;
+            border-radius: 12px;
+            max-width: 320px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gold-pale);
+            position: relative;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--gold-pale);
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -42px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -42px;
+        }
+
+        .timeline-year {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown) 100%);
+            color: var(--cream);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .contact .section-header h2 {
+            color: var(--gold-pale);
+        }
+
+        .contact .section-header p {
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .contact-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            opacity: 0.5;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+            border-color: rgba(218, 165, 32, 0.4);
+        }
+
+        .contact-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+            color: var(--gold-light);
+        }
+
+        .contact-card .de-title {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .contact-info-item div {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .contact-info-item div strong {
+            display: block;
+            margin-bottom: 0.2rem;
+            color: var(--gold-pale);
+            font-weight: 600;
+        }
+
+        .hours-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--brown-dark);
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--brown-dark);
+            color: var(--cream);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(218, 165, 32, 0.15);
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            transition: color 0.3s;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Decorative elements */
+        .gold-ornament {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 1.5rem;
+            color: var(--gold);
+            opacity: 0.5;
+            letter-spacing: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .activities-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                text-align: left;
+                max-width: 100%;
+            }
+
+            .timeline-content::after,
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -46px;
+                right: auto;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin: 2rem auto 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .lang-switch {
+                margin-left: auto;
+                margin-right: 1rem;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 4rem 0;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .about-text {
+                padding: 1.5rem;
+            }
+
+            .about-text::before {
+                display: none;
+            }
+
+            .about-text p {
+                padding-left: 0;
+            }
         }
     </style>
 </head>
+
 <body>
-    <!-- Header Section (Full Width, Accent Color) -->
-    <header class="header-bg w-full py-8 md:py-12 shadow-lg">
-        <div class="max-w-6xl mx-auto px-6 lg:px-12 text-center">
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-1 tracking-wider">
-                วัดป่าอนาลโย
-            </h1>
-            <p class="text-white text-base md:text-lg font-light">
-                Buddhistischer Verein NRW e.V.
-            </p>
-        </div>
-    </header>
 
-    <!-- Main Content Container -->
-    <main class="max-w-6xl mx-auto px-6 lg:px-12 py-8 md:py-16">
-        
-        <!-- Welcome Section -->
-        <section class="mb-12 md:mb-16">
-            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-accent">
-                ยินดีต้อนรับ / Willkommen
-            </h2>
-            <div class="border-t pt-4 border-gray-200">
-                <p class="text-gray-700 mb-4 text-lg">
-                    ขอต้อนรับสู่ **วัดป่าอนาลโย** วัดไทยในประเทศเยอรมัน สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธ
-                </p>
-                <p class="text-gray-500 italic text-base">
-                    Willkommen im Buddhistischer Verein NRW e.V. Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten und Interessierte.
-                </p>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">☸</span>
+                <span data-i18n="siteName">วัดป่าอนาลโย</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="navHome">หน้าแรก</a></li>
+                <li><a href="#activities" data-i18n="navActivities">กิจกรรม</a></li>
+                <li><a href="#about" data-i18n="navAbout">เกี่ยวกับเรา</a></li>
+                <li><a href="#timeline" data-i18n="navHistory">ประวัติ</a></li>
+                <li><a href="#contact" data-i18n="navContact">ติดต่อ</a></li>
+            </ul>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLanguage('th')" id="btn-th">ไทย</button>
+                <button class="lang-btn" onclick="setLanguage('de')" id="btn-de">DE</button>
             </div>
-        </section>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
 
-        <!-- Activities & Contact Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-ornament"></div>
+        <div class="hero-ornament-2"></div>
+        <div class="hero-container">
+            <div class="hero-badge" data-i18n="heroBadge">Buddhistischer Verein NRW e.V.</div>
+            <h1 data-i18n="heroTitle">วัดป่าอนาลโย</h1>
+            <p class="subtitle" data-i18n="heroSubtitle">Wat Pah Analayo</p>
+            <p class="desc" data-i18n="heroDesc">สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี</p>
+            <p class="desc-de" data-i18n="heroDescDe">Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten
+                und Interessierte</p>
+            <div class="btn-group">
+                <a href="#activities" class="btn btn-primary" data-i18n="btnActivities">ดูกิจกรรม →</a>
+                <a href="#contact" class="btn btn-secondary" data-i18n="btnContact">ติดต่อเรา</a>
+            </div>
+        </div>
+    </section>
 
-            <!-- Activities Section -->
-            <section>
-                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-accent">
-                    กิจกรรม / Aktivitäten
-                </h2>
-                
-                <div class="space-y-6">
-                    <!-- Activity Item: Online Chanting -->
-                    <div class="flex items-start p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <div class="flex-shrink-0 mr-4 mt-1">
-                            <i data-lucide="book-open" class="text-accent w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-xl mb-1 text-gray-800">
-                                สวดมนต์ออนไลน์ / Online-Chanting
-                            </h3>
-                            <p class="text-gray-700 text-sm">
-                                เราจัดสวดมนต์ออนไลน์เป็นประจำทุกวัน สนใจติดต่อสอบถามรายละเอียดเข้าร่วม <span class="font-medium">สวดมนต์ออนไลน์ไม่เก็บค่าธรรมเนียม</span>
-                            </p>
-                            <p class="text-gray-500 italic text-xs mt-1">
-                                Wir haben täglich Online-Chanting. Kontaktieren Sie uns für Details zur Teilnahme.
-                            </p>
-                        </div>
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="section-header fade-in">
+            <h2 data-i18n="activitiesTitle">กิจกรรมของวัด</h2>
+            <p data-i18n="activitiesSubtitle">เข้าร่วมกิจกรรมทางศาสนาและฝึกจิต</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="activities-grid">
+            <div class="activity-card fade-in">
+                <span class="activity-icon">🙏</span>
+                <h3 data-i18n="act1Title">สวดมนต์ออนไลน์</h3>
+                <p class="de-title" data-i18n="act1De">Online-Chanting</p>
+                <p data-i18n="act1Desc">สวดมนต์ร่วมกันผ่านช่องทางออนไลน์ทุกวัน ไม่เสียค่าใช้จ่าย
+                    สนใจติดต่อสอบถามรายละเอียดได้ที่วัด</p>
+                <span class="activity-tag" data-i18n="act1Time">ทุกวัน · ฟรี!</span>
+            </div>
+            <div class="activity-card fade-in">
+                <span class="activity-icon">🧘</span>
+                <h3 data-i18n="act2Title">วิปัสสนากรรมฐาน</h3>
+                <p class="de-title" data-i18n="act2De">Vipassana-Meditation</p>
+                <p data-i18n="act2Desc">ฝึกสมาธิและภาวนาตามแบบฉบับเถรวาท จัดกิจกรรมเป็นประจำในวัดสำคัญต่างๆ</p>
+                <span class="activity-tag" data-i18n="act2Time">ตามกำหนดการ</span>
+            </div>
+            <div class="activity-card fade-in">
+                <span class="activity-icon">🥣</span>
+                <h3 data-i18n="act3Title">ทำบุญใส่บาตร</h3>
+                <p class="de-title" data-i18n="act3De">Almosengang</p>
+                <p data-i18n="act3Desc">ร่วมทำบุญตักบาตรข้าวสารอาหารแห้งแด่พระสงฆ์ เป็นประจำทุกวัน</p>
+                <span class="activity-tag" data-i18n="act3Time">ทุกวัน 09:30 น.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="section-header fade-in">
+                <h2 data-i18n="aboutTitle">เกี่ยวกับวัดป่าอนาลโย</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <p data-i18n="aboutP1">วัดป่าอนาลโย เมืองวินเด็ค ประเทศเยอรมนี ก่อตั้งโดยพระอาจารย์ชัชวาลย์ สุภทฺโท
+                        ตั้งแต่ปี พ.ศ. 2532 (ค.ศ. 1989)
+                        และได้รับการพัฒนาเป็นวัดไทยนิกายธรรมยุติกนิกายที่ได้รับการรับรองทางกฎหมาย</p>
+                    <p data-i18n="aboutP2">ได้จัดพิธีผูกพัทธสีมาครั้งแรกในประเทศเยอรมนีเมื่อปี พ.ศ. 2550 (ค.ศ. 2007)
+                        ปัจจุบันวัดเป็นศูนย์รวมของชุมชนชาวไทยและชาวพุทธในเยอรมนี</p>
+                    <p data-i18n="aboutP3">ให้บริการทางจิตใจ การสอนธรรมะ
+                        และการทำกิจกรรมทางศาสนาตามประเพณีเถรวาทแบบครบถ้วน</p>
+
+                    <!-- ข้อความภาษาเยอรมัน: ซ่อนในหน้าภาษาไทย แสดงในหน้าภาษาเยอรมัน -->
+                    <p class="de-text" id="about-de" style="display: none;">
+                        Der Wat Pah Analayo in Windeck wurde 1989 von Phra Ajahn Chatchawan Subhaddo gegründet. Er
+                        entwickelte sich zu einem gesetzlich anerkannten Thai-Tempel der Dhammayuttika Nikaya und hielt
+                        2007 die erste Patthasima-Zeremonie in Deutschland ab. Heute dient der Tempel als spirituelles
+                        Zentrum für die thailändische und buddhistische Gemeinschaft.
+                    </p>
+                </div>
+                <div class="stats">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">35+</div>
+                        <div class="stat-label" data-i18n="stat1">ปีของการก่อตั้ง</div>
                     </div>
-
-                    <!-- Activity Item: Meditation (UPDATED CONTENT) -->
-                    <div class="flex items-start p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <div class="flex-shrink-0 mr-4 mt-1">
-                            <i data-lucide="leaf" class="text-accent w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-xl mb-1 text-gray-800">
-                                วิปัสสนากรรมฐาน / Meditation
-                            </h3>
-                            <p class="text-gray-700 text-sm">
-                                เราจะจัดกิจกรรมในประจำในวัดสำคัญต่างๆ สามารถติดต่อขอรายละเอียดได้โดยตรงที่วัด
-                            </p>
-                            <p class="text-gray-500 italic text-xs mt-1">
-                                Wir veranstalten regelmäßig Aktivitäten in verschiedenen wichtigen Tempeln. Details können direkt beim Tempel erfragt werden.
-                            </p>
-                        </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label" data-i18n="stat2">สาขา</div>
                     </div>
-                    
-                    <!-- Activity Item: Almosengang (ใส่บาตร) -->
-                    <div class="flex items-start p-4 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <div class="flex-shrink-0 mr-4 mt-1">
-                            <i data-lucide="sun" class="text-accent w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-semibold text-xl mb-1 text-gray-800">
-                                ทำบุญใส่บาตร / Almosengang
-                            </h3>
-                            <p class="text-gray-700 text-sm">
-                                ทุกวัน เวลา **09:30 น.**
-                            </p>
-                            <p class="text-gray-500 italic text-xs mt-1">
-                                Täglich um **09:30 Uhr**
-                            </p>
-                        </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">1st</div>
+                        <div class="stat-label" data-i18n="stat3">ผูกพัทธสีมาในเยอรมนี</div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </div>
+    </section>
 
-            <!-- Contact Section -->
-            <section>
-                <h2 class="text-2xl md:text-3xl font-bold mb-6 text-accent">
-                    ติดต่อ / Kontakt
-                </h2>
-                
-                <div class="space-y-6">
-                    <!-- Main Location -->
-                    <div class="p-4 bg-white rounded-xl shadow-md">
-                        <h3 class="font-semibold text-lg text-gray-800 mb-2">Windeck / Hauptstandort</h3>
-                        <p class="flex items-center text-gray-700 text-sm mb-1">
-                            <i data-lucide="map-pin" class="text-accent w-4 h-4 mr-2 flex-shrink-0"></i>
+    <!-- Timeline Section -->
+    <section class="timeline" id="timeline">
+        <div class="section-header fade-in">
+            <h2 data-i18n="historyTitle">ประวัติวัด</h2>
+            <p data-i18n="historySubtitle">ความเป็นมาของวัดป่าอนาลโย</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">1989</div>
+                    <div class="timeline-text" data-i18n="time1">ก่อตั้งวัดโดยพระอาจารย์ชัชวาลย์ สุภทฺโท ที่เมืองวินเด็ค
+                        ประเทศเยอรมนี</div>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2007</div>
+                    <div class="timeline-text" data-i18n="time2">จัดพิธีผูกพัทธสีมาครั้งแรกในประเทศเยอรมนี
+                        เป็นวัดไทยนิกายธรรมยุติกนิกายที่ได้รับการรับรองทางกฎหมาย</div>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year" data-i18n="timeNow">ปัจจุบัน</div>
+                    <div class="timeline-text" data-i18n="time3">ศูนย์รวมชุมชนชาวไทยและพุทธในเยอรมนี พร้อมสาขาดอร์ทมุนด์
+                        ให้บริการด้านจิตใจและกิจกรรมทางศาสนาครบวงจร</div>
+                </div>
+            </div>
+        </div>
+        <div class="gold-ornament">✦ ✦ ✦</div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <h2 data-i18n="contactTitle">ติดต่อเรา</h2>
+            <p data-i18n="contactSubtitle">สถานที่และเวลาทำการ</p>
+            <div class="section-line"
+                style="background: linear-gradient(90deg, transparent, var(--gold-light), transparent);"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <h3>📍 Windeck</h3>
+                <p class="de-title" data-i18n="branch1De">Hauptstandort</p>
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <span class="contact-icon">🏠</span>
+                        <div>
+                            <strong data-i18n="addrLabel">ที่อยู่</strong>
                             Im Boden 13, 51570 Windeck, Germany
-                        </p>
-                        <p class="flex items-center text-gray-700 text-sm">
-                            <i data-lucide="phone" class="text-accent w-4 h-4 mr-2 flex-shrink-0"></i>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong data-i18n="telLabel">โทรศัพท์</strong>
                             +49 (0) 2292 922650
-                        </p>
-                    </div>
-
-                    <!-- Dortmund Location -->
-                    <div class="p-4 bg-white rounded-xl shadow-md">
-                        <h3 class="font-semibold text-lg text-gray-800 mb-2">Dortmund</h3>
-                        <p class="flex items-center text-gray-700 text-sm mb-1">
-                            <i data-lucide="map-pin" class="text-accent w-4 h-4 mr-2 flex-shrink-0"></i>
-                            Wittener Str. 177, 44149 Dortmund, Germany
-                        </p>
-                        <p class="flex items-center text-gray-700 text-sm">
-                            <i data-lucide="phone" class="text-accent w-4 h-4 mr-2 flex-shrink-0"></i>
-                            +49 (0) 231 20 69 8868
-                        </p>
-                    </div>
-
-                    <!-- Social/Web Group -->
-                    <div>
-                        <!-- Line ID -->
-                        <div class="flex items-center text-gray-700 text-sm mb-1">
-                            <i data-lucide="message-circle" class="text-accent w-5 h-5 mr-3 flex-shrink-0"></i>
-                            <span class="text-gray-700">Line ID: @345idtdv</span>
-                        </div>
-                        <!-- Facebook -->
-                        <div class="flex items-center text-gray-700 text-sm">
-                            <i data-lucide="facebook" class="text-accent w-5 h-5 mr-3 flex-shrink-0"></i>
-                            <a href="https://facebook.com/w.analayo" target="_blank" class="hover:text-amber-600 transition-colors">facebook.com/w.analayo</a>
                         </div>
                     </div>
-
-                    <!-- Opening Hours -->
-                    <div>
-                        <h3 class="flex items-center text-lg font-semibold mb-2 text-accent">
-                            <i data-lucide="clock" class="text-accent w-5 h-5 mr-2"></i>
-                            เวลาเปิด / Öffnungszeiten
-                        </h3>
-                        <p class="text-gray-700 text-sm">
-                            วันเสาร์-อาทิตย์: **09:00 - 18:00 น.**
-                        </p>
-                        <p class="text-gray-500 italic text-sm">
-                            Samstag-Sonntag: **09:00 - 18:00 Uhr**
-                        </p>
-                        <p class="text-gray-700 text-sm mt-1">
-                            วันธรรมดา: **09:00 - 18:00 น.**
-                        </p>
-                        <p class="text-gray-500 italic text-sm">
-                            Montag-Freitag: **09:00 - 18:00 Uhr**
-                        </p>
-                    </div>
-
                 </div>
-            </section>
-        </div>
-
-        <div class="border-t my-12 md:my-16 border-gray-200"></div>
-
-        <!-- About Us Section -->
-        <section>
-            <h2 class="text-2xl md:text-3xl font-bold mb-4 text-accent">
-                เกี่ยวกับเรา / Über uns
-            </h2>
-            <div class="border-t pt-4 border-gray-200">
-                <p class="text-gray-700 mb-4 text-lg">
-                    วัดป่าอนาลโย เมืองวินเด็ค ประเทศเยอรมนี ก่อตั้งโดยพระอาจารย์ชัชวาลย์ สุภทฺโท ตั้งแต่ปี **2532** (ค.ศ. **1989**) และได้รับการพัฒนาเป็นวัดไทยนิกายธรรมยุติกนิกายที่ได้รับการรับรองทางกฎหมาย โดยได้จัดพิธีผูกพัทธสีมาครั้งแรกในประเทศเยอรมนีเมื่อปี **2550** (ค.ศ. **2007**). ปัจจุบันวัดเป็นศูนย์รวมของชุมชนชาวไทยและชาวพุทธในเยอรมนี เราให้บริการทางจิตใจ การสอนธรรมะ และการทำกิจกรรมทางศาสนาตามประเพณีเถรวาทแบบครบถ้วน
-                </p>
-                <p class="text-gray-500 italic text-base">
-                    Der **Wat Pah Analayo** in Windeck, Deutschland, wurde im Jahr **1989** (B.E. **2532**) von Phra Ajahn Chatchawan Subhaddo gegründet. Er entwickelte sich zu einem gesetzlich anerkannten Thai-Tempel der Dhammayuttika Nikaya und hielt **2007** (B.E. **2550**) die erste Patthasima-Zeremonie in Deutschland ab. Heute dient der Tempel als spirituelles Zentrum für die thailändische und buddhistische Gemeinschaft in Deutschland und bietet spirituelle Unterstützung, Dhamma-Unterricht sowie religiöse Aktivitäten gemäß der Theravada-Tradition.
-                </p>
+                <span class="hours-badge">🕘 <span data-i18n="hours">เปิดทุกวัน 09:00 - 18:00 น.</span></span>
             </div>
-        </section>
+            <div class="contact-card fade-in">
+                <h3>📍 Dortmund</h3>
+                <p class="de-title" data-i18n="branch2De">Zweigstelle</p>
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <span class="contact-icon">🏠</span>
+                        <div>
+                            <strong data-i18n="addrLabel">ที่อยู่</strong>
+                            Wittener Str. 177, 44149 Dortmund, Germany
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong data-i18n="telLabel">โทรศัพท์</strong>
+                            +49 (0) 231 20 69 8868
+                        </div>
+                    </div>
+                </div>
+                <span class="hours-badge">🕘 <span data-i18n="hours">เปิดทุกวัน 09:00 - 18:00 น.</span></span>
+            </div>
+        </div>
+    </section>
 
-    </main>
-    
-    <!-- Script to automatically replace data-lucide tags with SVGs -->
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">☸ วัดป่าอนาลโย | Wat Pah Analayo</div>
+            <div class="footer-links">
+                <a href="#home" data-i18n="navHome">หน้าแรก</a>
+                <a href="#activities" data-i18n="navActivities">กิจกรรม</a>
+                <a href="#about" data-i18n="navAbout">เกี่ยวกับเรา</a>
+                <a href="#contact" data-i18n="navContact">ติดต่อ</a>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer1">© Buddhistischer Verein NRW e.V.</span><br>
+                <span data-i18n="footer2">วัดป่าอนาลโย — ออกแบบใหม่เพื่อประสบการณ์ที่ดีขึ้น</span>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        lucide.createIcons();
+        // Translations Data
+        const i18n = {
+            th: {
+                siteName: "วัดป่าอนาลโย",
+                navHome: "หน้าแรก",
+                navActivities: "กิจกรรม",
+                navAbout: "เกี่ยวกับเรา",
+                navHistory: "ประวัติ",
+                navContact: "ติดต่อ",
+                heroBadge: "Buddhistischer Verein NRW e.V.",
+                heroTitle: "วัดป่าอนาลโย",
+                heroSubtitle: "Wat Pah Analayo",
+                heroDesc: "สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี",
+                heroDescDe: "Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten und Interessierte",
+                btnActivities: "ดูกิจกรรม →",
+                btnContact: "ติดต่อเรา",
+                activitiesTitle: "กิจกรรมของวัด",
+                activitiesSubtitle: "เข้าร่วมกิจกรรมทางศาสนาและฝึกจิต",
+                act1Title: "สวดมนต์ออนไลน์",
+                act1De: "Online-Chanting",
+                act1Desc: "สวดมนต์ร่วมกันผ่านช่องทางออนไลน์ทุกวัน ไม่เสียค่าใช้จ่าย สนใจติดต่อสอบถามรายละเอียดได้ที่วัด",
+                act1Time: "ทุกวัน · ฟรี!",
+                act2Title: "วิปัสสนากรรมฐาน",
+                act2De: "Vipassana-Meditation",
+                act2Desc: "ฝึกสมาธิและภาวนาตามแบบฉบับเถรวาท จัดกิจกรรมเป็นประจำในวัดสำคัญต่างๆ",
+                act2Time: "ตามกำหนดการ",
+                act3Title: "ทำบุญใส่บาตร",
+                act3De: "Almosengang",
+                act3Desc: "ร่วมทำบุญตักบาตรข้าวสารอาหารแห้งแด่พระสงฆ์ เป็นประจำทุกวัน",
+                act3Time: "ทุกวัน 09:30 น.",
+                aboutTitle: "เกี่ยวกับวัดป่าอนาลโย",
+                aboutP1: "วัดป่าอนาลโย เมืองวินเด็ค ประเทศเยอรมนี ก่อตั้งโดยพระอาจารย์ชัชวาลย์ สุภทฺโท ตั้งแต่ปี พ.ศ. 2532 (ค.ศ. 1989) และได้รับการพัฒนาเป็นวัดไทยนิกายธรรมยุติกนิกายที่ได้รับการรับรองทางกฎหมาย",
+                aboutP2: "ได้จัดพิธีผูกพัทธสีมาครั้งแรกในประเทศเยอรมนีเมื่อปี พ.ศ. 2550 (ค.ศ. 2007) ปัจจุบันวัดเป็นศูนย์รวมของชุมชนชาวไทยและชาวพุทธในเยอรมนี",
+                aboutP3: "ให้บริการทางจิตใจ การสอนธรรมะ และการทำกิจกรรมทางศาสนาตามประเพณีเถรวาทแบบครบถ้วน",
+                // ลบ aboutDe ออกจากภาษาไทย เพราะไม่ต้องแสดงข้อความเยอรมันในหน้าภาษาไทย
+                stat1: "ปีของการก่อตั้ง",
+                stat2: "สาขา",
+                stat3: "ผูกพัทธสีมาในเยอรมนี",
+                historyTitle: "ประวัติวัด",
+                historySubtitle: "ความเป็นมาของวัดป่าอนาลโย",
+                time1: "ก่อตั้งวัดโดยพระอาจารย์ชัชวาลย์ สุภทฺโท ที่เมืองวินเด็ค ประเทศเยอรมนี",
+                time2: "จัดพิธีผูกพัทธสีมาครั้งแรกในประเทศเยอรมนี เป็นวัดไทยนิกายธรรมยุติกนิกายที่ได้รับการรับรองทางกฎหมาย",
+                timeNow: "ปัจจุบัน",
+                time3: "ศูนย์รวมชุมชนชาวไทยและพุทธในเยอรมนี พร้อมสาขาดอร์ทมุนด์ ให้บริการด้านจิตใจและกิจกรรมทางศาสนาครบวงจร",
+                contactTitle: "ติดต่อเรา",
+                contactSubtitle: "สถานที่และเวลาทำการ",
+                branch1De: "Hauptstandort",
+                branch2De: "Zweigstelle",
+                addrLabel: "ที่อยู่",
+                telLabel: "โทรศัพท์",
+                hours: "เปิดทุกวัน 09:00 - 18:00 น.",
+                footer1: "© Buddhistischer Verein NRW e.V.",
+                footer2: "วัดป่าอนาลโย — ออกแบบใหม่เพื่อประสบการณ์ที่ดีขึ้น"
+            },
+            de: {
+                siteName: "Wat Pah Analayo",
+                navHome: "Startseite",
+                navActivities: "Aktivitäten",
+                navAbout: "Über uns",
+                navHistory: "Geschichte",
+                navContact: "Kontakt",
+                heroBadge: "Buddhistischer Verein NRW e.V.",
+                heroTitle: "Wat Pah Analayo",
+                heroSubtitle: "วัดป่าอนาลโย",
+                heroDesc: "Ein Ort der Ruhe und spirituellen Begegnung für Buddhisten in Deutschland",
+                heroDescDe: "สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี",
+                btnActivities: "Aktivitäten →",
+                btnContact: "Kontakt",
+                activitiesTitle: "Aktivitäten im Tempel",
+                activitiesSubtitle: "Nehmen Sie an religiösen und spirituellen Veranstaltungen teil",
+                act1Title: "Online-Chanting",
+                act1De: "สวดมนต์ออนไลน์",
+                act1Desc: "Tägliches Online-Chanting. Kontaktieren Sie uns für Details zur Teilnahme. Keine Gebühren.",
+                act1Time: "Täglich · Kostenlos!",
+                act2Title: "Vipassana-Meditation",
+                act2De: "วิปัสสนากรรมฐาน",
+                act2Desc: "Regelmäßige Meditationsveranstaltungen in verschiedenen Tempeln. Details direkt beim Tempel erfragen.",
+                act2Time: "Nach Terminplan",
+                act3Title: "Almosengang",
+                act3De: "ทำบุญใส่บาตร",
+                act3Desc: "Tägliche Almosenzeremonie für die Mönche. Teilnahme willkommen.",
+                act3Time: "Täglich um 09:30 Uhr",
+                aboutTitle: "Über Wat Pah Analayo",
+                aboutP1: "Der Wat Pah Analayo in Windeck, Deutschland, wurde im Jahr 1989 (B.E. 2532) von Phra Ajahn Chatchawan Subhaddo gegründet und entwickelte sich zu einem gesetzlich anerkannten Thai-Tempel der Dhammayuttika Nikaya.",
+                aboutP2: "Er hielt 2007 (B.E. 2550) die erste Patthasima-Zeremonie in Deutschland ab. Heute dient der Tempel als spirituelles Zentrum für die thailändische und buddhistische Gemeinschaft.",
+                aboutP3: "Wir bieten spirituelle Unterstützung, Dhamma-Unterricht sowie religiöse Aktivitäten gemäß der Theravada-Tradition.",
+                // ไม่มี aboutDe ใน object เพราะข้อความนี้ถูก hardcoded ใน HTML และควบคุมการแสดงผลผ่าน JS โดยตรง
+                stat1: "Jahre seit Gründung",
+                stat2: "Standorte",
+                stat3: "Erste Patthasima in DE",
+                historyTitle: "Geschichte des Tempels",
+                historySubtitle: "Die Entwicklung des Wat Pah Analayo",
+                time1: "Gründung des Tempels durch Phra Ajahn Chatchawan Subhaddo in Windeck, Deutschland",
+                time2: "Erste Patthasima-Zeremonie in Deutschland. Anerkannter Thai-Tempel der Dhammayuttika Nikaya",
+                timeNow: "Heute",
+                time3: "Spirituelles Zentrum für Thailänder und Buddhisten in Deutschland mit Zweigstelle in Dortmund",
+                contactTitle: "Kontakt",
+                contactSubtitle: "Standorte & Öffnungszeiten",
+                branch1De: "Hauptstandort",
+                branch2De: "Zweigstelle",
+                addrLabel: "Adresse",
+                telLabel: "Telefon",
+                hours: "Täglich geöffnet 09:00 - 18:00 Uhr",
+                footer1: "© Buddhistischer Verein NRW e.V.",
+                footer2: "Wat Pah Analayo — Neugestaltet für eine bessere Erfahrung"
+            }
+        };
+
+        let currentLang = 'th';
+
+        function setLanguage(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+
+            // Update buttons
+            document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+            document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+
+            // Fade out
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => el.classList.add('lang-fading'));
+
+            setTimeout(() => {
+                // Update text
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (i18n[lang][key]) {
+                        el.textContent = i18n[lang][key];
+                    }
+                });
+
+                // ควบคุมการแสดงผลข้อความภาษาเยอรมันในส่วน About
+                const aboutDeEl = document.getElementById('about-de');
+                if (aboutDeEl) {
+                    aboutDeEl.style.display = lang === 'de' ? 'block' : 'none';
+                }
+
+                // Fade in
+                elements.forEach(el => el.classList.remove('lang-fading'));
+            }, 300);
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'th' ? 'th' : 'de';
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
+
 </body>
+
 </html>
