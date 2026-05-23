@@ -250,15 +250,7 @@
             color: var(--cream);
             opacity: 0.85;
             max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-
-        .hero .desc-de {
-            font-size: 0.95rem;
-            color: var(--gold-pale);
-            opacity: 0.7;
-            font-style: italic;
-            margin-bottom: 2.5rem;
+            margin: 0 auto 2.5rem;
         }
 
         .btn-group {
@@ -418,6 +410,19 @@
             font-weight: 600;
             font-size: 0.85rem;
             border: 1px solid var(--gold-pale);
+        }
+
+        .btn-facebook {
+            background: #1877F2;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.35);
+        }
+
+        .btn-facebook:hover {
+            background: #1565C0;
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(24, 119, 242, 0.5);
         }
 
         /* About Section */
@@ -921,8 +926,6 @@
             <h1 data-i18n="heroTitle">วัดป่าอนาลโย</h1>
             <p class="subtitle" data-i18n="heroSubtitle">Wat Pah Analayo</p>
             <p class="desc" data-i18n="heroDesc">สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี</p>
-            <p class="desc-de" data-i18n="heroDescDe">Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten
-                und Interessierte</p>
             <div class="btn-group">
                 <a href="#activities" class="btn btn-primary" data-i18n="btnActivities">ดูกิจกรรม →</a>
                 <a href="#contact" class="btn btn-secondary" data-i18n="btnContact">ติดต่อเรา</a>
@@ -960,6 +963,14 @@
                 <p data-i18n="act3Desc">ร่วมทำบุญตักบาตรข้าวสารอาหารแห้งแด่พระสงฆ์ เป็นประจำทุกวัน</p>
                 <span class="activity-tag" data-i18n="act3Time">ทุกวัน 09:30 น.</span>
             </div>
+        </div>
+        <div class="activities-more fade-in" style="text-align: center; margin-top: 3rem;">
+            <a href="https://web.facebook.com/w.analayo" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 0.5rem; vertical-align: middle;">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <span data-i18n="fbActivities">ติดตามกิจกรรมทาง Facebook</span>
+            </a>
         </div>
     </section>
 
@@ -1124,7 +1135,6 @@
                 heroTitle: "วัดป่าอนาลโย",
                 heroSubtitle: "Wat Pah Analayo",
                 heroDesc: "สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี",
-                heroDescDe: "Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten und Interessierte",
                 btnActivities: "ดูกิจกรรม →",
                 btnContact: "ติดต่อเรา",
                 activitiesTitle: "กิจกรรมของวัด",
@@ -1163,7 +1173,8 @@
                 telLabel: "โทรศัพท์",
                 hours: "เปิดทุกวัน 09:00 - 18:00 น.",
                 footer1: "© Buddhistischer Verein NRW e.V.",
-                footer2: "วัดป่าอนาลโย — ออกแบบใหม่เพื่อประสบการณ์ที่ดีขึ้น"
+                footer2: "วัดป่าอนาลโย — ออกแบบใหม่เพื่อประสบการณ์ที่ดีขึ้น",
+                fbActivities: "ติดตามกิจกรรมทาง Facebook"
             },
             de: {
                 siteName: "Wat Pah Analayo",
@@ -1175,8 +1186,7 @@
                 heroBadge: "Buddhistischer Verein NRW e.V.",
                 heroTitle: "Wat Pah Analayo",
                 heroSubtitle: "วัดป่าอนาลโย",
-                heroDesc: "Ein Ort der Ruhe und spirituellen Begegnung für Buddhisten in Deutschland",
-                heroDescDe: "สถานที่แห่งความสงบและศูนย์รวมจิตใจของชาวพุทธในประเทศเยอรมนี",
+                heroDesc: "Ein Ort der Ruhe und spirituellen Begegnung für alle Buddhisten und Interessierte",
                 btnActivities: "Aktivitäten →",
                 btnContact: "Kontakt",
                 activitiesTitle: "Aktivitäten im Tempel",
@@ -1215,7 +1225,8 @@
                 telLabel: "Telefon",
                 hours: "Täglich geöffnet 09:00 - 18:00 Uhr",
                 footer1: "© Buddhistischer Verein NRW e.V.",
-                footer2: "Wat Pah Analayo — Neugestaltet für eine bessere Erfahrung"
+                footer2: "Wat Pah Analayo — Neugestaltet für eine bessere Erfahrung",
+                fbActivities: "Aktivitäten auf Facebook verfolgen"
             }
         };
 
